@@ -71,6 +71,9 @@ def test_parse_expected(return_unit):
         ("g / 2.5cm", "g / (2.5 cm)"),
         ("g / 25.mm", "g / (25. mm)"),
         ("g / 2.5 * cm", "g cm / 2.5"),
+        ("g / .5 cm", "g / (0.5 cm)"),
+        ("g / -.5 cm", "g / (-0.5 cm)"),
+        ("g / .25mm", "g / (0.25 mm)"),
     ]
     for left, right in scaling:
         assert parse_units(left, return_unit=return_unit) == parse_units(

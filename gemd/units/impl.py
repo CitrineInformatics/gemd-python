@@ -173,6 +173,7 @@ def _scaling_store_and_mangle(input_string: str, todo: list[tuple[str, str, str]
     """
     for scaled_term, number_string, unit_string in todo:
         regex = rf"(?<![-+0-9.]){re.escape(scaled_term)}(?![0-9.])"
+        scaled_term = re.sub(r"(?<!\d)(?=\.\d)", "0", scaled_term)
         stripped = re.sub(
             r"(?<=\d)_(?=\d)", "", re.sub(r"[+\s]+", "", scaled_term).replace("--", "")
         )
